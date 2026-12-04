@@ -1,0 +1,551 @@
+/* FINANZAS EN CLARO - Hoja de estilos externa */
+
+/* 1. Configuración general */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --forest: #17352f;
+  --green: #285d52;
+  --amber: #e2a861;
+  --cream: #f7f5ef;
+  --ink: #293a35;
+  --muted: #687871;
+  --white: #ffffff;
+  --bs-primary: #285d52;
+  --bs-primary-rgb: 40, 93, 82;
+  --bs-body-bg: #f7f5ef;
+  --bs-body-color: #293a35;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* 2. Encabezado */
+.site-header {
+  background: linear-gradient(115deg, #17352f, #285d52);
+  color: var(--white);
+  padding: 26px 7%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header p {
+  margin: 0;
+  text-align: right;
+  color: #e1ece6;
+  font-size: 0.95rem;
+}
+
+.logo {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #f0c58e;
+}
+
+/* 3. Navegación */
+.site-navbar {
+  background: #21483f;
+  padding: 0 7%;
+}
+
+.site-navbar-inner {
+  padding: 0;
+}
+
+.site-navbar .navbar-nav .nav-link {
+  border: 0;
+  border-radius: 0;
+  color: var(--white);
+  font-weight: 700;
+  padding: 14px 18px;
+}
+
+.site-navbar .navbar-nav .nav-link:hover,
+.site-navbar .navbar-nav .nav-link.active,
+.site-navbar .navbar-nav .show > .nav-link {
+  background: var(--amber);
+  color: #2e281f;
+}
+
+.site-navbar .dropdown-menu {
+  border-color: #dce8df;
+  box-shadow: 0 8px 18px rgba(23, 53, 47, 0.12);
+}
+
+.site-navbar .dropdown-item.active,
+.site-navbar .dropdown-item:active {
+  background: var(--green);
+  color: var(--white);
+}
+
+/* 4. Maquetación principal con CSS Grid */
+.layout {
+  width: min(1120px, 90%);
+  margin: 32px auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.hero {
+  grid-column: 1 / -1;
+  background: linear-gradient(120deg, #ffffff 0%, #fffaf0 100%);
+  border-radius: 18px;
+  padding: clamp(26px, 5vw, 54px);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 30px;
+  box-shadow: 0 12px 32px rgba(23, 53, 47, 0.09);
+}
+
+.hero img {
+  width: 100%;
+  max-height: 270px;
+  object-fit: contain;
+}
+
+.hero h1,
+.page-heading h1 {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.12;
+  margin: 8px 0 16px;
+}
+
+.eyebrow {
+  color: #9a6530;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--amber);
+  color: #2e281f;
+  padding: 11px 18px;
+  margin-top: 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.button:hover {
+  background: #efc58e;
+}
+
+/* 5. Tarjetas de inicio */
+.card-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.info-card,
+.content-panel,
+.side-panel,
+.page-heading,
+.notice,
+.starter-panel {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(23, 53, 47, 0.06);
+  border: 1px solid rgba(40, 93, 82, 0.07);
+}
+
+.info-card {
+  padding: 0;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(23, 53, 47, 0.1);
+}
+
+.info-card img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  margin: 12px 0 0;
+  padding: 0 20px;
+}
+
+.info-card .card-body {
+  padding: 20px 24px 24px;
+}
+
+.info-card h2,
+.content-panel h2,
+.side-panel h2,
+.notice h2 {
+  color: var(--green);
+  margin-top: 0;
+}
+
+.info-card a:not(.btn),
+.content-panel a:not(.btn):not(.page-link) {
+  color: #286d5d;
+  font-weight: 700;
+}
+
+.notice {
+  grid-column: 1 / -1;
+  border-left: 5px solid var(--amber);
+  background: #fffaf0;
+}
+
+.starter-panel {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px;
+  background: #eaf2ed;
+}
+
+.starter-panel h2 {
+  margin: 4px 0 8px;
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+}
+
+.starter-panel p {
+  margin: 0;
+  max-width: 700px;
+}
+
+.text-link {
+  display: inline-block;
+  color: #286d5d;
+  font-weight: 700;
+}
+
+/* 6. Páginas internas: tres columnas usando Grid */
+.inner-layout {
+  grid-template-columns: 2fr 1fr;
+}
+
+.page-heading {
+  grid-column: 1 / -1;
+  padding: 32px;
+}
+
+.page-heading > p:last-child {
+  max-width: 780px;
+  font-size: 1.08rem;
+}
+
+.content-panel {
+  grid-column: 1;
+}
+
+.side-panel {
+  grid-column: 2;
+  grid-row: span 1;
+  align-self: start;
+}
+
+.side-panel img {
+  width: 100%;
+  max-height: 170px;
+  object-fit: contain;
+}
+
+.full-panel {
+  grid-column: 1 / -1;
+}
+
+/* 7. Cajas internas con Grid */
+.tip-grid,
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.concept-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tip-box,
+.concept {
+  background: #f0f5f0;
+  border: 1px solid #dce8df;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.tip-box h3,
+.concept h3 {
+  color: #286458;
+  margin-top: 0;
+}
+
+.tip-box p,
+.concept p {
+  margin-bottom: 0;
+}
+
+/* 8. Tabla */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  background: var(--white);
+}
+
+th,
+td {
+  border: 1px solid #d7e0e5;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: var(--forest);
+  color: var(--white);
+}
+
+tbody tr:nth-child(even) {
+  background: #f0f5f0;
+}
+
+.small-note,
+.disclaimer {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.content-panel > ul:not(.nav):not(.pagination) > li {
+  margin: 9px 0;
+}
+
+/* 10. Ejemplos de componentes Bootstrap */
+.btn-amber {
+  --bs-btn-color: #2e281f;
+  --bs-btn-bg: var(--amber);
+  --bs-btn-border-color: var(--amber);
+  --bs-btn-hover-color: #2e281f;
+  --bs-btn-hover-bg: #efc58e;
+  --bs-btn-hover-border-color: #efc58e;
+  --bs-btn-active-color: #2e281f;
+  --bs-btn-active-bg: #efc58e;
+  --bs-btn-active-border-color: #efc58e;
+  font-weight: 700;
+}
+
+.component-layout {
+  grid-template-columns: 1fr;
+}
+
+.component-layout > .page-heading,
+.component-layout > .full-panel {
+  grid-column: 1;
+}
+
+.component-demo-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.component-demo {
+  grid-column: auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.component-demo h2 {
+  color: var(--green);
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.component-tabs .nav-link {
+  color: var(--green);
+}
+
+.component-tabs .nav-link.active {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.component-tab-content {
+  min-height: 74px;
+  padding: 16px 12px 4px;
+}
+
+.sample-card {
+  border-color: #dce8df;
+  background: #f8faf7;
+}
+
+.sample-card .card-title {
+  color: var(--forest);
+  font-size: 1.15rem;
+}
+
+.finance-carousel {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--forest);
+}
+
+.carousel-message {
+  min-height: 190px;
+  padding: 44px 56px 52px;
+  color: var(--white);
+  text-align: center;
+}
+
+.carousel-message h3 {
+  color: #f0c58e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+}
+
+.carousel-message p {
+  margin-bottom: 0;
+}
+
+.collapse-note {
+  padding: 14px;
+  border-left: 4px solid var(--amber);
+  border-radius: 6px;
+  background: #fffaf0;
+}
+
+.offcanvas {
+  color: var(--ink);
+}
+
+.offcanvas-title {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.pagination {
+  --bs-pagination-color: var(--green);
+  --bs-pagination-hover-color: var(--forest);
+  --bs-pagination-hover-bg: #eaf2ed;
+  --bs-pagination-active-bg: var(--green);
+  --bs-pagination-active-border-color: var(--green);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(40, 93, 82, 0.2);
+}
+
+/* 9. Listas */
+.check-list li {
+  margin: 10px 0;
+}
+
+/* 11. Pie de página */
+.site-footer {
+  background: var(--forest);
+  color: var(--white);
+  text-align: center;
+  padding: 24px 7%;
+  margin-top: 48px;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.site-footer .disclaimer {
+  color: #c3d0dc;
+}
+
+/* 12. Diseño adaptable a celulares */
+@media (max-width: 760px) {
+  .site-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .site-header p {
+    text-align: center;
+  }
+
+  .layout,
+  .inner-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid,
+  .tip-grid,
+  .concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading,
+  .content-panel,
+  .side-panel,
+  .full-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .starter-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .site-navbar {
+    padding: 0 5%;
+  }
+
+  .site-navbar .navbar-nav .nav-link {
+    padding: 11px 14px;
+    text-align: left;
+  }
+
+  .site-navbar .dropdown-menu {
+    background: #f8faf7;
+  }
+
+  .component-demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
